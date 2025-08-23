@@ -4,12 +4,12 @@ const Row = ({ symbol }: { symbol: string }) => {
   const symbolData = useSymbolStore((state) => state.symbols[symbol] ?? {});
   return (
     <tr style={{ border: "1px solid #000" }}>
-      <td style={{ border: "1px solid #000" }}> {symbolData.symbol} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.lastPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.askPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.askSize} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bidPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bidSize} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.sym} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.lP} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.aP} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.aS} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.bP} </td>
+      <td style={{ border: "1px solid #000" }}> {symbolData.bS} </td>
     </tr>
   );
 };
