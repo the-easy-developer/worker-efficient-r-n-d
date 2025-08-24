@@ -22,10 +22,7 @@ type SymbolsStoreType = {
 };
 
 export const useSymbolStore = create<SymbolsStoreType>((set) => ({
-  symbols: {
-    SPY: { lastPrice: 654.12, symbol: "SPY" },
-    AAPL: { askPrice: 6.12, askSize: 2, symbol: "AAPL" },
-  },
+  symbols: {},
   blinkUpdates: {},
   updateSymbols: (symbolUpdates) =>
     set((state) => {

@@ -45,8 +45,12 @@ const fields: (keyof Omit<Symbol, "symbol">)[] = [
 ];
 const symbols = Object.keys(symbolsSubscribed);
 
+const update = { dataUpdates: {}, blinkUpdates: {}, d: -1 };
+
+let intervalId
+
 const sendUpdates = () => {
-  setInterval(() => {
+  intervalId = setInterval(() => {
     // select symbol
     const symbolIndex = Math.round(Math.random() * (symbols.length - 1));
     const symbol = symbols[symbolIndex];
@@ -82,8 +86,9 @@ const sendUpdates = () => {
       updates[field] = value;
     }
 
-    const update = { dataUpdates: updates, blinkUpdates: blinkUpdates[symbol] };
-
+    update.blinkUpdates = blinkUpdates[symbol];
+    update.dataUpdates = updates;
+    update.d = (new Date()).getTime();
     // send updates
     self.postMessage(update);
   }, 10);
@@ -97,4 +102,7 @@ self.onmessage = () => {
   }
   started = true;
   sendUpdates();
+  setTimeout(() => {
+    clearInterval(intervalId);
+  }, 5000);
 };

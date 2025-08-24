@@ -1,17 +1,35 @@
+import { memo } from "react";
 import { useSymbolStore } from "./symbol-store";
+
+const Cell = memo(
+  ({ value, blink }: { value?: number; blink?: string }) => {
+    return (
+      <td style={{ border: "1px solid #000" }} className={blink}>
+        {value}
+      </td>
+    );
+  },
+  (prevProps, nextProps) => {
+    // console.log(prevProps.blink, nextProps.blink, prevProps.value, nextProps.value);
+    return (
+      prevProps.blink === nextProps.blink && prevProps.value === nextProps.value
+    );
+  }
+);
 
 const Row = ({ symbol }: { symbol: string }) => {
   const symbolData = useSymbolStore((state) => state.symbols[symbol]) ?? {};
   const blinks = useSymbolStore((state) => state.blinkUpdates[symbol]) ?? {};
-  
+
   return (
-    <tr style={{ border: "1px solid #000" }}>
+    <tr style={{ border: "1px solid #000" }} key={symbolData.symbol}>
       <td style={{ border: "1px solid #000" }}> {symbolData.symbol} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.lastPrice}> {symbolData.lastPrice} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.askPrice}> {symbolData.askPrice} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.askSize}> {symbolData.askSize} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.bidPrice}> {symbolData.bidPrice} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.bidSize}> {symbolData.bidSize} </td>
+
+      <Cell value={symbolData.lastPrice} blink={blinks.lastPrice} />
+      <Cell value={symbolData.askPrice} blink={blinks.askPrice} />
+      <Cell value={symbolData.askSize} blink={blinks.askSize} />
+      <Cell value={symbolData.bidPrice} blink={blinks.bidPrice} />
+      <Cell value={symbolData.bidSize} blink={blinks.bidSize} />
     </tr>
   );
 };
