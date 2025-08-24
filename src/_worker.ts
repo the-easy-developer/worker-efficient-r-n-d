@@ -41,8 +41,10 @@ const symbolsSent: string[] = [];
 const fields: (keyof Omit<Symbol, "sym">)[] = ["lP", "aP", "aS", "bP", "bS"];
 const symbols = Object.keys(symbolsSubscribed);
 
+let intervalId
+
 const sendUpdates = () => {
-  setInterval(() => {
+  intervalId = setInterval(() => {
     // select symbol
     const symbolIndex = Math.round(Math.random() * (symbols.length - 1));
     const symbol = symbols[symbolIndex];
@@ -78,7 +80,7 @@ const sendUpdates = () => {
       updates[field] = value;
     }
 
-    const update = { du: updates, bu: blinkUpdates[symbol] };
+    const update = { du: updates, bu: blinkUpdates[symbol], d: new Date().getTime() };
 
     // console.log('sbk', update, JSON.stringify(update).length);
 
@@ -96,4 +98,8 @@ self.onmessage = () => {
   started = true;
 
   sendUpdates();
+
+  setTimeout(() => {
+    clearInterval(intervalId);
+  }, 5000);
 };
