@@ -1,17 +1,28 @@
+import { memo } from "react";
 import { useSymbolStore } from "./symbol-store";
+
+const ValueCell = memo(
+  ({ value, blink }: { value: number | undefined; blink: string | undefined }) => {
+    return (
+      <td style={{ border: "1px solid #000" }} className={blink}>
+        {value}
+      </td>
+    );
+  }
+);
 
 const Row = ({ symbol }: { symbol: string }) => {
   const symbolData = useSymbolStore((state) => state.symbols[symbol]) ?? {};
   const blinks = useSymbolStore((state) => state.blinkUpdates[symbol]) ?? {};
-  
+
   return (
     <tr style={{ border: "1px solid #000" }}>
       <td style={{ border: "1px solid #000" }}> {symbolData.sym} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.lP}> {symbolData.lP} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.aP}> {symbolData.aP} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.aS}> {symbolData.aS} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.bP}> {symbolData.bP} </td>
-      <td style={{ border: "1px solid #000" }} className={blinks.bS}> {symbolData.bS} </td>
+      <ValueCell value={symbolData.lP} blink={blinks.lP} />
+      <ValueCell value={symbolData.aP} blink={blinks.aP} />
+      <ValueCell value={symbolData.aS} blink={blinks.aS} />
+      <ValueCell value={symbolData.bP} blink={blinks.bP} />
+      <ValueCell value={symbolData.bS} blink={blinks.bS} />
     </tr>
   );
 };
