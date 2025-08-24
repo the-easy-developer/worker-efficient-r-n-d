@@ -11,25 +11,45 @@ type Symbol = {
 
 type SymbolsStoreType = {
   symbols: Record<string, Partial<Symbol>>;
-  updateSymbols: (symbolUpdates: Partial<Symbol> & { symbol: string }) => void;
+  blinkUpdates: Record<
+    string,
+    Partial<Record<keyof Omit<Symbol, "symbol">, string>>
+  >;
+  updateSymbols: (u: {
+    dataUpdates: Partial<Symbol> & { symbol: string };
+    blinkUpdates: Partial<Record<keyof Omit<Symbol, "symbol">, string>>;
+  }) => void;
 };
 
 export const useSymbolStore = create<SymbolsStoreType>((set) => ({
   symbols: {
-    SPY: { lastPrice: 654.12, symbol: 'SPY' },
-    AAPL: { askPrice: 6.12, askSize: 2, symbol: 'AAPL' },
+    SPY: { lastPrice: 654.12, symbol: "SPY" },
+    AAPL: { askPrice: 6.12, askSize: 2, symbol: "AAPL" },
   },
+  blinkUpdates: {},
   updateSymbols: (symbolUpdates) =>
     set((state) => {
-      const { symbol } = symbolUpdates;
+      const { dataUpdates, blinkUpdates } = symbolUpdates;
+      const { symbol } = dataUpdates;
       const newSymbols = { ...state.symbols };
       if (!(symbol in newSymbols)) {
         newSymbols[symbol] = {};
       }
       newSymbols[symbol] = {
         ...newSymbols[symbol],
-        ...symbolUpdates,
+        ...dataUpdates,
+      };
+      const newBlinkUpdates = { ...state.blinkUpdates };
+
+      if (!(symbol in blinkUpdates)) {
+        newBlinkUpdates[symbol] = {};
       }
-      return { ...state, symbols: newSymbols };
+
+      newBlinkUpdates[symbol] = {
+        ...newBlinkUpdates[symbol],
+        ...blinkUpdates,
+      };
+
+      return { ...state, symbols: newSymbols, blinkUpdates: newBlinkUpdates };
     }),
 }));

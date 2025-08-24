@@ -1,15 +1,17 @@
 import { useSymbolStore } from "./symbol-store";
 
 const Row = ({ symbol }: { symbol: string }) => {
-  const symbolData = useSymbolStore((state) => state.symbols[symbol] ?? {});
+  const symbolData = useSymbolStore((state) => state.symbols[symbol]) ?? {};
+  const blinks = useSymbolStore((state) => state.blinkUpdates[symbol]) ?? {};
+  
   return (
     <tr style={{ border: "1px solid #000" }}>
       <td style={{ border: "1px solid #000" }}> {symbolData.symbol} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.lastPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.askPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.askSize} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bidPrice} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bidSize} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.lastPrice}> {symbolData.lastPrice} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.askPrice}> {symbolData.askPrice} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.askSize}> {symbolData.askSize} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.bidPrice}> {symbolData.bidPrice} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.bidSize}> {symbolData.bidSize} </td>
     </tr>
   );
 };

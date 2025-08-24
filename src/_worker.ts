@@ -20,6 +20,22 @@ const symbolsSubscribed: Record<string, Partial<Symbol>> = {
   BNG: {},
 };
 
+const blinkUpdates: Record<
+  string,
+  Partial<Record<keyof Omit<Symbol, "symbol">, string>>
+> = {
+  SPY: {},
+  AAPL: {},
+  TSLA: {},
+  GOOG: {},
+  GOOGL: {},
+  MSFT: {},
+  BKH: {},
+  WAL: {},
+  GE: {},
+  BNG: {},
+};
+
 const fields: (keyof Omit<Symbol, "symbol">)[] = [
   "lastPrice",
   "askPrice",
@@ -35,38 +51,50 @@ const sendUpdates = () => {
     const symbolIndex = Math.round(Math.random() * (symbols.length - 1));
     const symbol = symbols[symbolIndex];
 
+    const updates: Partial<Symbol> = { symbol };
+
     // select field(s)
-    const fieldIndex = Math.round(Math.random() * (fields.length - 1));
-    const field = fields[fieldIndex];
+    const totalFields = Math.round(Math.random() * (fields.length - 1)) + 1;
 
-    // if this field does not have a value, put a random value in this field
-    const value =
-      symbolsSubscribed[symbol][field] ??
-      Math.round(Math.random() * 1000);
+    for (let fieldIndex = 0; fieldIndex < totalFields; ++fieldIndex) {
+      const field = fields[fieldIndex];
 
-    // else generate a random delta and add/substract this value from the field's value
-    let delta = Math.round(Math.random() * 10);
-    delta = Math.round(Math.random() * 1) ? delta : -delta;
+      // if this field does not have a value, put a random value in this field
+      let value =
+        symbolsSubscribed[symbol][field] ?? Math.round(Math.random() * 1000);
 
-    symbolsSubscribed[symbol][field] = Math.round((value + delta) * 1000) / 1000;
+      // else generate a random delta and add/substract this value from the field's value
+      let delta = Math.round(Math.random() * 10);
+      delta = Math.round(Math.random() * 1) ? delta : -delta;
+
+      value = value + delta;
+
+      if (symbolsSubscribed[symbol][field] === undefined) {
+        blinkUpdates[symbol][field] = "";
+      } else {
+        blinkUpdates[symbol][field] =
+          symbolsSubscribed[symbol][field] < value
+            ? "blink-green"
+            : "blink-red";
+      }
+
+      symbolsSubscribed[symbol][field] = value;
+      updates[field] = value;
+    }
+
+    const update = { dataUpdates: updates, blinkUpdates: blinkUpdates[symbol] };
 
     // send updates
-    self.postMessage({
-      symbol,
-      field,
-      value: symbolsSubscribed[symbol][field],
-    });
+    self.postMessage(update);
   }, 10);
 };
 
 let started = false;
 
-self.onmessage = (e) => {
+self.onmessage = () => {
   if (started) {
     return;
   }
   started = true;
   sendUpdates();
-
-  console.log("sbk in worker", e);
 };

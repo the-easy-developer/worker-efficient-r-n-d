@@ -40,3 +40,32 @@
 .read-the-docs {
   color: #888;
 }
+
+@keyframes redum-red {
+  from {
+    color: #000;
+  }
+  to {
+    color: #f00;
+  }
+}
+
+@keyframes greenum-green {
+  from {
+    color: #000;
+  }
+  to {
+    color: #0f0;
+  }
+}
+
+.blink-red {
+  animation-name: redum-red;
+  animation-duration: 0.1s;
+}
+
+
+.blink-green {
+  animation-name: greenum-green;
+  animation-duration: 0.1s;
+}

@@ -7,8 +7,7 @@ import { SymbolUpdates } from "./symbol-updates";
 import { useSymbolStore } from "./symbol-store";
 
 function App() {
-
-  const updateSymbols = useSymbolStore(store => store.updateSymbols);
+  const updateSymbols = useSymbolStore((store) => store.updateSymbols);
 
   useEffect(() => {
     worker.postMessage(
@@ -16,9 +15,8 @@ function App() {
     );
 
     worker.onmessage = (e) => {
-      const { symbol, field, value } = e.data;
-
-      updateSymbols({ symbol, [field]: value });
+      const { dataUpdates, blinkUpdates } = e.data;
+      updateSymbols({ dataUpdates, blinkUpdates });
     };
   }, []);
 
