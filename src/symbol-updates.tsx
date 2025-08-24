@@ -1,15 +1,17 @@
 import { useSymbolStore } from "./symbol-store";
 
 const Row = ({ symbol }: { symbol: string }) => {
-  const symbolData = useSymbolStore((state) => state.symbols[symbol] ?? {});
+  const symbolData = useSymbolStore((state) => state.symbols[symbol]) ?? {};
+  const blinks = useSymbolStore((state) => state.blinkUpdates[symbol]) ?? {};
+  
   return (
     <tr style={{ border: "1px solid #000" }}>
       <td style={{ border: "1px solid #000" }}> {symbolData.sym} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.lP} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.aP} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.aS} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bP} </td>
-      <td style={{ border: "1px solid #000" }}> {symbolData.bS} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.lP}> {symbolData.lP} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.aP}> {symbolData.aP} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.aS}> {symbolData.aS} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.bP}> {symbolData.bP} </td>
+      <td style={{ border: "1px solid #000" }} className={blinks.bS}> {symbolData.bS} </td>
     </tr>
   );
 };
